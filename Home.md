@@ -8,3 +8,25 @@ En esta Wiki se consignarán todas los hallazgos experimentales, códigos y mont
 ### Salidas
 ### Rutinas de diagnóstico
 
+## Prueba inicial de sensores
+### Descripción General del GPS
+#### Montaje
+#### Código
+### Descripción General del Barómetro
+#### Montaje
+#### Código
+### Descripción General del sensor de calidad del aire
+#### Montaje
+#### Código
+### Descripción General del sensor de temperatura/humedad relativa
+#### Montaje
+### Descripción General del sensor de iluminación
+#### Montaje
+#### Código
+### Descripción General del Datalogger
+#### Montaje
+#### Código
+### Descripción General del Servidor Web (Websocket)
+#### Montaje
+#### Código
+#### Código
