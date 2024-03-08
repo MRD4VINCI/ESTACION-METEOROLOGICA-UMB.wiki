@@ -30,7 +30,7 @@ En esta Wiki se consignarán todas los hallazgos experimentales, códigos y mont
 #### Montaje
 #### Código
 [5]
-```arduino
+```c
 #include <WiFi.h>       // Añade ibreria
 #define LED 2           // Indica pin que se usará (D2)
 
