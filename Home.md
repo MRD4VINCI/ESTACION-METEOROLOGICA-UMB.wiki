@@ -29,7 +29,9 @@ En esta Wiki se consignarán todas los hallazgos experimentales, códigos y mont
 ### Descripción General del Servidor Web (Websocket)
 #### Montaje
 #### Código
+
 `
+
 /*
 * WebServer con el ESP32 para encender diodo led
 * de la placa
@@ -147,4 +149,5 @@ void loop() {
     Serial.println("Cliente Desconectado");
   }
 }
+
 `
