@@ -29,16 +29,8 @@ En esta Wiki se consignarán todas los hallazgos experimentales, códigos y mont
 ### Descripción General del Servidor Web (Websocket)
 #### Montaje
 #### Código
-
-```c++
-/*
-* WebServer con el ESP32 para encender diodo led
-* de la placa
-* Henry Mera
-* https://www.todomaker.com 
-*/
-
- 
+[5]
+```arduino
 #include <WiFi.h>       // Añade ibreria
 #define LED 2           // Indica pin que se usará (D2)
 
@@ -149,3 +141,6 @@ void loop() {
   }
 }
 ```
+
+## Referencias
+**[5]** https://todomaker.com/blog/esp32-webserver/, Henry Mora, consultada 8/3/2024
