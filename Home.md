@@ -16,7 +16,7 @@ En esta Wiki se consignarán todas los hallazgos experimentales, códigos y mont
 
 
 ### **Descripción General del Barómetro**
-##### El sensor BMP280 funciona utilizando un sensor piezoresistivo para medir la presión barométrica. La presión barométrica es la presión del aire que ejerce sobre la superficie de la Tierra. Esta presión varía con la altitud, por lo que el sensor BMP280 se puede utilizar para determinar la altitud.
+El sensor BMP280 funciona utilizando un sensor piezoresistivo para medir la presión barométrica. La presión barométrica es la presión del aire que ejerce sobre la superficie de la Tierra. Esta presión varía con la altitud, por lo que el sensor BMP280 se puede utilizar para determinar la altitud.
 
 El sensor BMP280 también incluye un sensor de temperatura. La temperatura afecta a la medición de la presión barométrica, por lo que es importante medir la temperatura al mismo tiempo que la presión.
 
