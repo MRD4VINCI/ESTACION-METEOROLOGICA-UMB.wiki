@@ -20,13 +20,13 @@ El sensor BMP280 funciona utilizando un sensor piezoresistivo para medir la pres
 
 El sensor BMP280 también incluye un sensor de temperatura. La temperatura afecta a la medición de la presión barométrica, por lo que es importante medir la temperatura al mismo tiempo que la presión.
 
-#### **Especificaciones del sensor BMP280:**
-##### * Rango de medición de presión: 300 hPa a 1100 hPa
-##### * Precisión de la presión: ±1 hPa
-##### * Rango de medición de temperatura: -40 °C a 85 °C
-##### * Precisión de la temperatura: ±1 °C
-##### * Interfaz digital: I2C o SPI
-##### * Consumo de energía: 0,3 μA en modo de espera
+**Especificaciones del sensor BMP280:**
+* Rango de medición de presión: 300 hPa a 1100 hPa
+* Precisión de la presión: ±1 hPa
+* Rango de medición de temperatura: -40 °C a 85 °C
+* Precisión de la temperatura: ±1 °C
+* Interfaz digital: I2C o SPI
+* Consumo de energía: 0,3 μA en modo de espera
 
 #### Montaje
 ![](https://how2electronics.com/wp-content/uploads/2019/10/ESP32-BME280-Connection.jpg)
