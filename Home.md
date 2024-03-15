@@ -12,9 +12,37 @@ En esta Wiki se consignarán todas los hallazgos experimentales, códigos y mont
 ### Descripción General del GPS
 #### Montaje
 #### Código
-### Descripción General del Barómetro
+
+
+
+### **Descripción General del Barómetro**
+##### El sensor BMP280 funciona utilizando un sensor piezoresistivo para medir la presión barométrica. La presión barométrica es la presión del aire que ejerce sobre la superficie de la Tierra. Esta presión varía con la altitud, por lo que el sensor BMP280 se puede utilizar para determinar la altitud.
+
+El sensor BMP280 también incluye un sensor de temperatura. La temperatura afecta a la medición de la presión barométrica, por lo que es importante medir la temperatura al mismo tiempo que la presión.
+
+#### **Especificaciones del sensor BMP280:**
+##### * Rango de medición de presión: 300 hPa a 1100 hPa
+##### * Precisión de la presión: ±1 hPa
+##### * Rango de medición de temperatura: -40 °C a 85 °C
+##### * Precisión de la temperatura: ±1 °C
+##### * Interfaz digital: I2C o SPI
+##### * Consumo de energía: 0,3 μA en modo de espera
+
 #### Montaje
+![](https://how2electronics.com/wp-content/uploads/2019/10/ESP32-BME280-Connection.jpg)
+
+
 #### Código
+[2]
+```c
+
+```
+### Librerías Usadas 
+
+
+## Referencias
+**[2]** https://www.electronicwings.com/esp32/bmp280-barometer-sensor-interfacing-with-esp32
+
 ### Descripción General del sensor de calidad del aire
 #### Montaje
 #### Código
@@ -29,7 +57,7 @@ En esta Wiki se consignarán todas los hallazgos experimentales, códigos y mont
 ### Descripción General del Servidor Web (Websocket)
 #### Montaje
 #### Código
-[5]
+[2]
 ```c
 #include <WiFi.h>       // Añade ibreria
 #define LED 2           // Indica pin que se usará (D2)
@@ -143,4 +171,4 @@ void loop() {
 ```
 
 ## Referencias
-**[5]** https://todomaker.com/blog/esp32-webserver/, Henry Mora, consultada 8/3/2024
+**[4]** https://todomaker.com/blog/esp32-webserver/, Henry Mora, consultada 8/3/2024
