@@ -2,6 +2,7 @@
 En esta Wiki se consignarán todas los hallazgos experimentales, códigos y montajes de la estación meterológica de la Universidad Manuela Beltrán - Sede Bogotá DC.
 
 ## Descripción General del Proyecto
+Los recientes incendios en Colombia, atribuidos al fenómeno del Niño, han resaltado la necesidad crítica de monitorear y comprender las condiciones climáticas en tiempo real. En respuesta a esta necesidad, se propone el desarrollo de una estación meteorológica de tamaño reducido y fácilmente desplegable. Esta estación proporcionará información en tiempo real sobre varios aspectos climáticos clave para mejorar la vigilancia y la respuesta ante situaciones ambientales adversas.
 
 ## Diagrama de Entradas y Salidas
 ### Sensores
@@ -9,11 +10,67 @@ En esta Wiki se consignarán todas los hallazgos experimentales, códigos y mont
 ### Rutinas de diagnóstico
 
 ## Prueba inicial de sensores
-### Descripción General del GPS
+### **Descripción General del GPS**
+El módulo NEO-6M v2 de u-blox es un receptor GPS compacto y preciso diseñado para dispositivos electrónicos. Utiliza tecnología de posicionamiento satelital para calcular la ubicación con alta precisión. Sus características incluyen conexión UART para comunicarse con dispositivos, consumo eficiente de energía, actualizaciones rápidas de posición, tamaño compacto y compatibilidad con el estándar NMEA. Además, es capaz de rastrear múltiples constelaciones de satélites, como GPS, GLONASS y Galileo, mejorando la precisión y disponibilidad de la señal en diferentes regiones del mundo.
+
 #### Montaje
+[1]
+![](https://circuitdigest.com/sites/default/files/circuitdiagram_mic/Connect-ESP32-with-GPS-Modu.png)
+
 #### Código
+[1]
+```c
+#include <TinyGPSPlus.h>
 
-
+// The TinyGPSPlus object
+TinyGPSPlus gps;
+void setup() {
+  Serial.begin(9600);
+  Serial2.begin(9600);
+  delay(3000);
+}
+void loop() {
+  //updateSerial();
+  while (Serial2.available() > 0)
+    if (gps.encode(Serial2.read()))
+      displayInfo();
+  if (millis() > 5000 && gps.charsProcessed() < 10)
+  {
+    Serial.println(F("No GPS detected: check wiring."));
+    while (true);
+  }
+}
+void displayInfo()
+{
+  Serial.print(F("Location: "));
+  if (gps.location.isValid()){
+    Serial.print("Lat: ");
+    Serial.print(gps.location.lat(), 6);
+    Serial.print(F(","));
+    Serial.print("Lng: ");
+    Serial.print(gps.location.lng(), 6);
+    Serial.println();
+  }  
+  else
+  {
+    Serial.print(F("INVALID"));
+  }
+}
+void updateSerial()
+{
+  delay(500);
+  while (Serial.available())
+  {
+    Serial2.write(Serial.read());//Forward what Serial received to Software Serial Port
+  }
+  while (Serial2.available())
+  {
+    Serial.write(Serial2.read());//Forward what Software Serial received to Serial Port
+  }
+}
+```
+##Referencias
+**[1]** https://circuitdigest.com/microcontroller-projects/interfacing-neo6m-gps-module-with-esp32
 
 ### **Descripción General del Barómetro**
 El sensor BMP280 funciona utilizando un sensor piezoresistivo para medir la presión barométrica. La presión barométrica es la presión del aire que ejerce sobre la superficie de la Tierra. Esta presión varía con la altitud, por lo que el sensor BMP280 se puede utilizar para determinar la altitud.
@@ -118,52 +175,41 @@ void loop() {
             client.println("Content-type:text/html");
             client.println("Connection: close");
             client.println();
-            
+
             client.println("<!DOCTYPE html><html>");
             client.println("<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">");
+            client.println("<META HTTP-EQUIV='Refresh' CONTENT='0.5'>");
             client.println("<link rel=\"icon\" href=\"data:,\">");
-
             client.println("<style>html{font-family: Helvetica; display: inline-block; margin: 0px auto; text-align: center;}");
-            client.println(".button {border: none;color: white;padding: 15px 32px; text-align: center;");
-            client.println("text-decoration: none;display: inline-block;font-size: 16px; margin: 4px 2px;cursor: pointer;}");
-            client.println(".button1 {background-color: #4CAF50;} /* Green */");
-            client.println(".button2 {background-color: #008CBA;} /* Blue */");
             client.println("</style></head>");
-            
-            // Creación de botones 
-            client.print("<body><h1>WebServer con ESP32</h1>");
 
-            if(p=="off"){
-              client.println("<button type='button' class='button button1' onClick=location.href='/LED=ON'> ENCENDER </button><br><br>");                          
-                }
-            else{
-              client.println("<button type='button' class='button button2' onClick=location.href='/LED=OFF'> APAGAR </button><br><br>");                                               
-              }
-         
-            client.print("</body></html>");
-            client.println();
-            
-            // Rompe el codigo del while-loop
+            // HTML de la estación meteorológica
+            client.println("<body><h1>Estacion Meteorologica</h1>");
+            client.println("<h2>Ubicacion</h2>");
+            client.println("<p>Dato del sensor de ubicacion: <span id=\"ubicacion\"></span></p>");
+            client.println("<h2>Sensor Touch esp32: </h2>"+ String(touchRead(T0)));
+            client.println("<h2>Medicion de Barometro</h2>");
+            client.println("<p>Medicion de Temperatura: <span id=\"temperatura\"></span></p>");
+            client.println("<p>Medicion de Presion del Aire: <span id=\"presion_aire\"></span></p>");
+            client.println("<h2>Calidad del Aire</h2>");
+            client.println("<p>Medicion del sensor de la calidad del aire: <span id=\"calidad_aire\"></span></p>");
+            client.println("<h2>Iluminacion</h2>");
+            client.println("<p>Medicion del sensor de iluminacion: <span id=\"iluminacion\"></span></p>");
+
+
+
+            client.println("</body></html>");
+
+            // Romper el ciclo while-loop
             break;
-          } else {    // Limpiando variable
+          } else {
             currentLine = "";
           }
-        } else if (c != '\r') {  // Si no hay retorno de carro
-          currentLine += c;      // agrega al final de la linea
-        }
-
-        // Revisando el datos recibido del url
-        if (currentLine.indexOf("GET /LED=ON") != -1) {
-          digitalWrite(LED, HIGH);               // GET /LED=ON
-          p="on";
-        }
-        if (currentLine.indexOf("GET /LED=OFF") != -1) {
-          digitalWrite(LED, LOW);                // GET /LED=OFF
-          p="off";
+        } else if (c != '\r') {
+          currentLine += c;
         }
       }
     }
-    // cerrando la conexión
     client.stop();
     Serial.println("Cliente Desconectado");
   }
