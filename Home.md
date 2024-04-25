@@ -92,7 +92,31 @@ El sensor BMP280 también incluye un sensor de temperatura. La temperatura afect
 #### Código
 [2]
 ```c
+#include <BMP280_DEV.h>  //Biblioteca
+float temperatura, presion, altitud;
+BMP280_DEV bmp280;  //Inicializar el Sensor
 
+void setup() {
+  Serial.begin(9600);  //Velocidad del serial
+  bmp280.begin(BMP280_I2C_ALT_ADDR);
+  bmp280.setTimeStandby(TIME_STANDBY_2000MS);  // Medir cada 2 segs
+}
+
+void loop() {
+  bmp280.startNormalConversion();
+  if (bmp280.getMeasurements(temperatura, presion, altitud))
+
+  {
+    Serial.print(temperatura);
+    Serial.print(F(" °C "));  // Imprima Temperatura En hPa
+
+    Serial.print(presion);
+    Serial.print(F(" hPa "));  // Imprima Presion En hPa
+
+    Serial.print(altitud);
+    Serial.println(F(" m"));  // Imprima Altura a nivel del mar
+  }
+}
 ```
 ### Librerías Usadas 
 
