@@ -103,6 +103,40 @@ El sensor BMP280 también incluye un sensor de temperatura. La temperatura afect
 ### Descripción General del sensor de calidad del aire
 #### Montaje
 #### Código
+[3]
+```c
+#include "Adafruit_CCS811.h"
+
+Adafruit_CCS811 ccs;
+
+void setup() {
+  Serial.begin(9600);
+
+  Serial.println("CCS811 test");
+
+  if(!ccs.begin()){
+    Serial.println("Failed to start sensor! Please check your wiring.");
+    while(1);
+  }
+  while(!ccs.available());
+}
+
+void loop() {
+  if(ccs.available()){
+    if(!ccs.readData()){
+      Serial.print("CO2: ");
+      Serial.print(ccs.geteCO2());
+      Serial.print("ppm, TVOC: ");
+      Serial.println(ccs.getTVOC());
+    }
+    else{
+      Serial.println("ERROR!");
+      while(1);
+    }
+  }
+  delay(500);
+}
+```
 ### Descripción General del sensor de temperatura/humedad relativa
 #### Montaje
 ### Descripción General del sensor de iluminación
