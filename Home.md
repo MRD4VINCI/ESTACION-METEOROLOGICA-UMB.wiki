@@ -126,6 +126,7 @@ void loop() {
 
 ### Descripción General del sensor de calidad del aire
 #### Montaje
+![](https://how2electronics.com/wp-content/uploads/2021/02/CCS811-ESP32.jpg)
 #### Código
 [3]
 ```c
