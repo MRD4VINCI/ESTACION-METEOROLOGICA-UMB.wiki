@@ -224,16 +224,16 @@ void setup() {
   Wire.begin();
  
   if (lightMeter.begin(BH1750::CONTINUOUS_HIGH_RES_MODE)) {
-    Serial.println(F("BH1750 Advanced begin"));
+    Serial.println(F("BH1750 SE HA INICIADO"));
   } else {
-    Serial.println(F("Error initialising BH1750"));
+    Serial.println(F("Error del BH1750"));
   }
 }
 
 void loop() {
   if (lightMeter.measurementReady()) {
     float lux = lightMeter.readLightLevel();
-    Serial.print("Light: ");
+    Serial.print("Luz: ");
     Serial.print(lux);
     Serial.println(" lx");
   }
