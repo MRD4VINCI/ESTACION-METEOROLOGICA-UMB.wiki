@@ -180,9 +180,66 @@ void loop() {
 ```
 ### Descripción General del sensor de temperatura/humedad relativa
 #### Montaje
+#### Código
+[4]
+```c
+#include "Adafruit_Sensor.h"
+#include "Adafruit_AM2320.h"
+
+Adafruit_AM2320 am2320 = Adafruit_AM2320();
+
+void setup() {
+  Serial.begin(9600);
+  while (!Serial) {
+  }
+
+  Serial.println("Adafruit AM2320 Basic Test");
+  am2320.begin();
+}
+
+void loop() {
+  Serial.print("Temp: "); Serial.println(am2320.readTemperature());
+  delay(500);
+  Serial.print("Hum: "); Serial.println(am2320.readHumidity());
+
+  delay(2000);
+}
+```
 ### Descripción General del sensor de iluminación
 #### Montaje
 #### Código
+
+[5]
+```c
+#include <BH1750.h>
+#include <Wire.h>
+
+BH1750 lightMeter(0x23);
+
+void setup() {
+
+  Serial.begin(9600);
+
+  // Initialize the I2C bus (BH1750 library doesn't do this automatically)
+  Wire.begin();
+ 
+  if (lightMeter.begin(BH1750::CONTINUOUS_HIGH_RES_MODE)) {
+    Serial.println(F("BH1750 Advanced begin"));
+  } else {
+    Serial.println(F("Error initialising BH1750"));
+  }
+}
+
+void loop() {
+  if (lightMeter.measurementReady()) {
+    float lux = lightMeter.readLightLevel();
+    Serial.print("Light: ");
+    Serial.print(lux);
+    Serial.println(" lx");
+  }
+}
+```
+
 ### Descripción General del Datalogger
 #### Montaje
 #### Código
