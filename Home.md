@@ -20,53 +20,69 @@ El módulo NEO-6M v2 de u-blox es un receptor GPS compacto y preciso diseñado p
 #### Código
 [1]
 ```c
-#include <TinyGPSPlus.h>
+#include <TinyGPS++.h>
 
-// The TinyGPSPlus object
-TinyGPSPlus gps;
+#define GPS_BAUDRATE 9600  // The default baudrate of NEO-6M is 9600
+
+TinyGPSPlus gps;  // the TinyGPS++ object
+
 void setup() {
   Serial.begin(9600);
-  Serial2.begin(9600);
-  delay(3000);
+  Serial2.begin(GPS_BAUDRATE);
+
+  Serial.println(F("ESP32 - GPS module"));
 }
+
 void loop() {
-  //updateSerial();
-  while (Serial2.available() > 0)
-    if (gps.encode(Serial2.read()))
-      displayInfo();
+  if (Serial2.available() > 0) {
+    if (gps.encode(Serial2.read())) {
+      if (gps.location.isValid()) {
+        Serial.print(F("- latitude: "));
+        Serial.println(gps.location.lat());
+
+        Serial.print(F("- longitude: "));
+        Serial.println(gps.location.lng());
+
+        Serial.print(F("- altitude: "));
+        if (gps.altitude.isValid())
+          Serial.println(gps.altitude.meters());
+        else
+          Serial.println(F("INVALID"));
+      } else {
+        Serial.println(F("- location: INVALID"));
+      }
+
+      Serial.print(F("- speed: "));
+      if (gps.speed.isValid()) {
+        Serial.print(gps.speed.kmph());
+        Serial.println(F(" km/h"));
+      } else {
+        Serial.println(F("INVALID"));
+      }
+
+      Serial.print(F("- GPS date&time: "));
+      if (gps.date.isValid() && gps.time.isValid()) {
+        Serial.print(gps.date.year());
+        Serial.print(F("-"));
+        Serial.print(gps.date.month());
+        Serial.print(F("-"));
+        Serial.print(gps.date.day());
+        Serial.print(F(" "));
+        Serial.print(gps.time.hour());
+        Serial.print(F(":"));
+        Serial.print(gps.time.minute());
+        Serial.print(F(":"));
+        Serial.println(gps.time.second());
+      } else {
+        Serial.println(F("INVALID"));
+      }
+
+      Serial.println();
+    }
+  }
+
   if (millis() > 5000 && gps.charsProcessed() < 10)
-  {
-    Serial.println(F("No GPS detected: check wiring."));
-    while (true);
-  }
-}
-void displayInfo()
-{
-  Serial.print(F("Location: "));
-  if (gps.location.isValid()){
-    Serial.print("Lat: ");
-    Serial.print(gps.location.lat(), 6);
-    Serial.print(F(","));
-    Serial.print("Lng: ");
-    Serial.print(gps.location.lng(), 6);
-    Serial.println();
-  }  
-  else
-  {
-    Serial.print(F("INVALID"));
-  }
-}
-void updateSerial()
-{
-  delay(500);
-  while (Serial.available())
-  {
-    Serial2.write(Serial.read());//Forward what Serial received to Software Serial Port
-  }
-  while (Serial2.available())
-  {
-    Serial.write(Serial2.read());//Forward what Software Serial received to Serial Port
-  }
+    Serial.println(F("No GPS data received: check wiring"));
 }
 ```
 ##Referencias
